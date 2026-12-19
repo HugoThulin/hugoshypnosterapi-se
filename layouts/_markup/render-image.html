@@ -1,0 +1,37 @@
+{{- /*
+  Hanterar bilder skrivna som  ![beskrivning](/images/fil.jpg)  i Markdown.
+  - Om bildfilen inte finns i static/ visas ingenting (sajten går ändå att bygga).
+  - Texten i citationstecken efter adressen styr placeringen och bredden:
+      "höger"        bilden flyter till höger (standardbredd)
+      "höger 38"     ... och är högst 38 % bred
+      "vänster 30"   bilden flyter till vänster, högst 30 % bred
+      "mitten"       bilden centreras
+    Bredd kan anges som tal (= procent) eller med enhet: 38, 38%, 20rem, 300px
+*/ -}}
+{{- $dest := .Destination -}}
+{{- $local := and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//")) -}}
+{{- $show := true -}}
+{{- if $local }}{{ $show = os.FileExists (printf "static%s" $dest) }}{{ end -}}
+{{- if $show -}}
+  {{- $parts := findRE `\S+` .Title -}}
+  {{- $pos := "" -}}
+  {{- $width := "" -}}
+  {{- if ge (len $parts) 1 }}{{ $pos = lower (index $parts 0) }}{{ end -}}
+  {{- if ge (len $parts) 2 }}{{ $width = index $parts 1 }}{{ end -}}
+
+  {{- $class := "" -}}
+  {{- if eq $pos "höger" }}{{ $class = "bild-hoger" }}
+  {{- else if eq $pos "vänster" }}{{ $class = "bild-vanster" }}
+  {{- else if eq $pos "mitten" }}{{ $class = "bild-mitten" }}
+  {{- end -}}
+
+  {{- $style := "" -}}
+  {{- if $width -}}
+    {{- if findRE `^\d+(\.\d+)?$` $width }}{{ $width = printf "%s%%" $width }}{{ end -}}
+    {{- if findRE `^\d+(\.\d+)?(%|px|rem|em|vw)$` $width }}{{ $style = printf "--bild-bredd: %s" $width }}{{ end -}}
+  {{- end -}}
+
+  {{- $src := $dest -}}
+  {{- if $local }}{{ $src = $dest | relURL }}{{ end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }} loading="lazy">
+{{- end -}}

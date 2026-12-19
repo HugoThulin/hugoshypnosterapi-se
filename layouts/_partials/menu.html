@@ -1,0 +1,39 @@
+{{- /*
+  Menyn byggs av [[menus.main]] i hugo.toml (namn, ordning, undermenyer, bilder).
+  Menyval med barn får en undermeny (rullgardin på stor skärm, öppen lista på mobil).
+*/ -}}
+{{- $current := . -}}
+<ul class="menu">
+  {{- range site.Menus.main }}
+    {{- $url := .URL }}
+    {{- $isCurrent := and $url (eq $url $current.RelPermalink) }}
+    {{- $childCurrent := false }}
+    {{- range .Children }}{{ if eq .URL $current.RelPermalink }}{{ $childCurrent = true }}{{ end }}{{ end }}
+    {{- $img := "" }}
+    {{- with .Params.image }}{{ if os.FileExists (printf "static%s" .) }}{{ $img = . }}{{ end }}{{ end }}
+    {{- $subId := printf "undermeny-%s" ((.Identifier | default .Name) | urlize) }}
+  <li class="item{{ if .HasChildren }} has-sub{{ end }}{{ if or $isCurrent $childCurrent }} current{{ end }}">
+    {{- if and .HasChildren (not $url) }}
+    <button type="button" class="m-top sub-toggle" aria-expanded="false" aria-controls="{{ $subId }}">
+      {{- with $img }}<img class="menu-img" src="{{ . | relURL }}" alt="">{{ end -}}
+      <span>{{ .Name }}</span><span class="caret" aria-hidden="true"></span>
+    </button>
+    {{- else }}
+    <a class="m-top" href="{{ $url | relURL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
+      {{- with $img }}<img class="menu-img" src="{{ . | relURL }}" alt="">{{ end -}}
+      <span>{{ .Name }}</span>
+    </a>
+      {{- if .HasChildren }}
+    <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="{{ $subId }}" aria-label="Visa undermeny för {{ .Name }}"><span class="caret" aria-hidden="true"></span></button>
+      {{- end }}
+    {{- end }}
+    {{- if .HasChildren }}
+    <ul class="submenu" id="{{ $subId }}">
+      {{- range .Children }}
+      <li><a href="{{ .URL | relURL }}"{{ if eq .URL $current.RelPermalink }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $fullTitle := site.Title }}
+  {{- if not .IsHome }}{{ $fullTitle = printf "%s | %s" .Title site.Title }}{{ end }}
+  {{- $desc := .Params.description | default site.Params.description }}
+  <title>{{ $fullTitle }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $fullTitle }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  {{- /* Menyfärger och menyhöjd från hugo.toml */}}
+  {{- $m := site.Params.meny | default dict }}
+  {{- $u := site.Params.undermeny | default dict }}
+  <style>:root{
+    {{- with $m.bakgrund }}--meny-bg:{{ . | safeCSS }};{{ end }}
+    {{- with $m.text }}--meny-text:{{ . | safeCSS }};{{ end }}
+    {{- with $m.markering }}--meny-markering:{{ . | safeCSS }};{{ end }}
+    {{- with $m.hojd }}--meny-hojd:{{ . | safeCSS }};{{ end }}
+    {{- with $u.bakgrund }}--undermeny-bg:{{ . | safeCSS }};{{ end }}
+    {{- with $u.text }}--undermeny-text:{{ . | safeCSS }};{{ end }}
+    {{- with $u.markering }}--undermeny-markering:{{ . | safeCSS }};{{ end -}}
+  }</style>
+  <noscript><style>.submenu{display:block;position:static}.sub-toggle .caret{display:none}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+  <header class="site-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Visa eller dölj menyn">
+	
+    <!--div class="wrap top">
+      <a class="site-title" href="{{ "/" | relURL }}">
+        {{- if os.FileExists "static/images/banner.png" -}}
+          <img class="banner" src="{{ "images/banner.png" | relURL }}" alt="{{ site.Title }}">
+        {{- else -}}
+          {{ site.Title }}<small>Terapi som går på djupet</small>
+        {{- end -}}
+      </a>
+      <label for="menu-toggle" class="menu-button">Meny</label>
+    </div-->
+	
+	<div class="wrap header-brand">
+	  <div class="header-text">
+		<a class="header-title" href="{{ "/" | relURL }}">Hugos Hypnosterapi</a>
+		<p class="header-slogan">Svaren finns i ditt undermedvetna</p>
+	  </div>
+	  {{- if os.FileExists "static/images/header.png" }}
+	  <img class="header-image" src="{{ "images/header.png" | relURL }}" alt="">
+	  {{- end }}
+	    <label for="menu-toggle" class="menu-button">
+		<span class="burger" aria-hidden="true"></span>
+		<span class="sr-only">Meny</span>
+		</label>
+	</div>
+	
+    <nav class="site-nav" aria-label="Huvudmeny">
+      <div class="wrap">
+        {{ partial "menu.html" . }}
+      </div>
+    </nav>
+  </header>
+
+  <!--div class="location">
+    <div class="wrap">
+      <svg aria-hidden="true" width="16" height="22" viewBox="0 0 16 22"><path fill="currentColor" d="M8 0C3.6 0 0 3.5 0 7.9 0 13.8 8 22 8 22s8-8.2 8-14.1C16 3.5 12.4 0 8 0zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+      <strong>{{ site.Params.ort }}</strong>
+      <a href="{{ "kontakt/" | relURL }}">Hitta hit</a>
+    </div>
+  </div-->
+
+  <main id="innehall" class="wrap">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>{{ site.Title }}</strong> &middot; {{ site.Params.adress }}</p>
+      <p>
+        <a href="tel:{{ site.Params.telefonLank }}">{{ site.Params.telefon }}</a> &middot;
+        <a href="mailto:{{ site.Params.epost }}">{{ site.Params.epost }}</a>
+        {{- with site.Params.facebook }} &middot; <a href="{{ . }}">Facebook</a>{{ end }}
+      </p>
+    </div>
+  </footer>
+
+  <script>
+  // Öppnar och stänger undermenyer (klick, tryck på Escape, klick utanför)
+  (function () {
+    var items = document.querySelectorAll('.menu .has-sub');
+    function closeAll(except) {
+      items.forEach(function (li) {
+        if (li === except) return;
+        li.classList.remove('open');
+        var b = li.querySelector('.sub-toggle');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    }
+    items.forEach(function (li) {
+      var b = li.querySelector('.sub-toggle');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var open = !li.classList.contains('open');
+        closeAll(li);
+        li.classList.toggle('open', open);
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.has-sub')) closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAll();
+    });
+  })();
+  </script>
+</body>
+</html>

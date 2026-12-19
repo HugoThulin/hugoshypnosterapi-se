@@ -1,0 +1,10 @@
+{{- /*
+  Knapp-länk. Användning i en Markdown-fil:
+    {{< knapp "/kontakt/" "Kontakta mig" >}}
+  Tredje värdet "sekundar" ger en ljusare knapp:
+    {{< knapp "/kontakt/" "Kontakta mig" "sekundar" >}}
+*/ -}}
+{{- $url := .Get 0 -}}
+{{- $text := .Get 1 -}}
+{{- $typ := .Get 2 -}}
+<a class="knapp{{ with $typ }} {{ . }}{{ end }}" href="{{ $url | relURL }}">{{ $text }}</a>

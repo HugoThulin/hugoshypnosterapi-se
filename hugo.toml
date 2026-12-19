@@ -1,0 +1,142 @@
+# Grundinställningar för sajten. Kräver Hugo 0.146 eller nyare.
+
+baseURL = "https://hugoshypnosterapi.se/"
+locale = "sv-SE"
+defaultContentLanguage = "sv"
+title = "Hugos Hypnosterapi"
+
+enableRobotsTXT = true
+# Behåll versaler i adresser, så att /LyssnaNu/ fungerar som på den gamla sajten
+disablePathToLower = true
+# Sajten behöver varken RSS eller taggar
+disableKinds = ["RSS", "taxonomy", "term"]
+
+[markup.goldmark.renderer]
+  # Tillåter vanlig HTML inuti Markdown-filerna om det någon gång behövs
+  unsafe = true
+
+# Uppgifter som visas i sidfoten och används som standardbeskrivning i Google.
+# Ändra här om något ändras. (Kontaktsidans text ligger i content/kontakt.md.)
+[params]
+  description = "Hypnosterapi i Bråttensby, Herrljunga. Finns det något inom dig, bortom din kontroll, som hindrar dig från att leva fullt ut? Hitta roten till dina problem och befria ditt sinne från gamla inövade tankemönster."
+  ort = "Bråttensby, Herrljunga"
+  adress = "Gunntorp 1, 524 91 Herrljunga"
+  telefon = "0735-74 14 67"
+  telefonLank = "+46735741467"
+  epost = "kontakt@hugoshypnosterapi.se"
+  facebook = "https://www.facebook.com/hugoshypnosterapi/"
+
+# ---------------------------------------------------------------------------
+# MENYNS UTSEENDE
+# Färger kan skrivas som #rrggbb (t.ex. #235552) eller som färgnamn (t.ex. white).
+# Huvudmenyn och undermenyn har varsina färger.
+# ---------------------------------------------------------------------------
+
+[params.meny]
+  bakgrund  = "#235552"   # menyfältets bakgrund
+  text      = "#ffffff"   # textfärg
+  markering = "#3C908A"   # bakgrund när man pekar på ett val, och för sidan man står på
+  hojd      = "3rem"      # höjden på varje menyval. Bilder i menyn anpassas till denna höjd
+
+[params.undermeny]
+  bakgrund  = "#2f6f6a"   # undermenyns bakgrund
+  text      = "#ffffff"   # textfärg
+  markering = "#3C908A"   # bakgrund när man pekar på ett val, och för sidan man står på
+
+# ---------------------------------------------------------------------------
+# MENYNS INNEHÅLL OCH ORDNING
+# Varje [[menus.main]] är ett menyval. Lägst "weight" kommer först.
+#   name      = texten i menyn
+#   pageRef   = vilken sida menyvalet leder till (filnamnet i content/, utan .md)
+#   url       = alternativ till pageRef, för en egen adress, t.ex. "/" eller "https://..."
+#   parent    = gör menyvalet till ett undermenyval under det menyval som har samma identifier
+#   identifier= ett internt namn, behövs bara för menyval som har undermeny
+# Ett menyval utan pageRef/url (som "Min terapimetod") leder ingenstans, det öppnar bara sin undermeny.
+# Sidor som inte finns här syns inte i menyn, men går att nå via sin adress.
+#
+# BILD I MENYN: ta bort "#" framför de två raderna under ett menyval och ange en bildfil
+# som ligger i static/images/. Bilden visas till vänster om texten.
+# ---------------------------------------------------------------------------
+
+[[menus.main]]
+  name = "Start"
+  url = "/"
+  weight = 10
+  # [menus.main.params]
+  #   image = "/images/meny-start.png"
+
+[[menus.main]]
+  name = "Om mig"
+  pageRef = "/om_mig"
+  weight = 20
+  # [menus.main.params]
+  #   image = "/images/meny-om-mig.png"
+
+[[menus.main]]
+  name = "Min terapimetod"
+  identifier = "terapimetod"
+  weight = 30
+  # [menus.main.params]
+  #   image = "/images/meny-terapimetod.png"
+
+  [[menus.main]]
+    name = "Vad är hypnos"
+    pageRef = "/vad_ar_hypnos"
+    parent = "terapimetod"
+    weight = 10
+
+  [[menus.main]]
+    name = "Hypnosterapi"
+    pageRef = "/hypnosterapi"
+    parent = "terapimetod"
+    weight = 20
+
+  [[menus.main]]
+    name = "Behandlingsupplägg"
+    pageRef = "/behandlingsupplagg"
+    parent = "terapimetod"
+    weight = 30
+
+  [[menus.main]]
+    name = "Frågor och svar"
+    pageRef = "/fragor-och-svar"
+    parent = "terapimetod"
+    weight = 40
+
+  [[menus.main]]
+    name = "Fallbeskrivningar"
+    pageRef = "/fallbeskrivningar"
+    parent = "terapimetod"
+    weight = 50
+
+  [[menus.main]]
+    name = "Regressionsterapi"
+    pageRef = "/regressionsterapi"
+    parent = "terapimetod"
+    weight = 60
+
+[[menus.main]]
+  name = "Inspelningar Online"
+  pageRef = "/LyssnaNu"
+  weight = 40
+  [menus.main.params]
+    image = "/images/play_transparent.png"
+
+[[menus.main]]
+  name = "Kontakt"
+  identifier = "kontakt_main"
+  weight = 50
+  [menus.main.params]
+    image = "/images/call_transparent.png"
+
+  [[menus.main]]
+    name = "Kontakta mig"
+    pageRef = "/kontakt"
+    parent = "kontakt_main"
+    weight = 10
+
+  [[menus.main]]
+    name = "Priser och bokningsregler"
+    pageRef = "/priser-och-bokningsregler"
+    parent = "kontakt_main"
+    weight = 20

@@ -1,0 +1,39 @@
+# Bygger sajten med Hugo och laddar upp den till one.com via FTP varje gång
+# något sparas på huvudgrenen i GitHub. OTESTAD – se README, avsnitt 7.
+#
+# Lägg till tre "secrets" i GitHub (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    t.ex. ftp.hugoshypnosterapi.se (se one.com kontrollpanel)
+#   FTP_USERNAME
+#   FTP_PASSWORD
+
+name: Publicera till one.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installera Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "latest"
+          extended: true
+
+      - name: Bygg sajten
+        run: hugo --minify
+
+      - name: Ladda upp via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: ./
