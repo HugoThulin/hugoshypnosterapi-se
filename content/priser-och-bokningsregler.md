@@ -1,6 +1,6 @@
 ---
 title: "Priser och bokningsregler"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Terapi som går på djupet. Introduktionssamtal ca. 30 minuter: Gratis. Behandling ca. 90 minuter: 850:-"
+description: "Hypnosterapi i Bråttensby, Herrljunga. Introduktionssamtal ca 30 minuter: gratis. Behandling ca 90 minuter: 950:-. Godkänt som friskvårdsbidrag/epassi."
 ---
 
 [Kontakta mig](/kontakt/) för tidsbokning.

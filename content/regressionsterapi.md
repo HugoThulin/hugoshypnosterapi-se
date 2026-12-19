@@ -1,6 +1,6 @@
 ---
 title: "Regressionsterapi"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Terapi som går på djupet. Regressionsterapi passar för klienter som i likhet med mig har en övertygelse om närvaron av en andlig dimension. Förvänta dig att få uppleva något oväntat!"
+description: "Hypnosterapi i Bråttensby, Herrljunga. Regressionsterapi (tidigare-liv-terapi) passar för dig som i likhet med mig har en övertygelse om närvaron av en andlig dimension. Förvänta dig att få uppleva något oväntat!"
 ---
 
 Förutom mitt behandlingsprogram utför jag även regressionsterapi, som kan ingå som en del i behandlingsprogrammet, eller bokas separat. Regressionsterapi passar endast för klienter som i likhet med mig har en övertygelse om närvaron av en andlig dimension.

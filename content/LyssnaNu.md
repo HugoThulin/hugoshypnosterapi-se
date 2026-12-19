@@ -1,6 +1,6 @@
 ---
 title: "Avslappningar och meditation online"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Terapi som går på djupet. Lyssna på följande material online eller ladda ner: Djupavslappning, Jagstärkande avslappning"
+description: "Hypnosterapi i Bråttensby, Herrljunga. Lyssna online eller ladda ner: Djupavslappning, Läkande meditation och Jagstärkande avslappning. Finns även hemskickat på CD."
 ---
 
 Klicka för att lyssna på följande inspelningar:

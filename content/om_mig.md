@@ -1,6 +1,6 @@
 ---
 title: "Om mig"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Mitt namn är Hugo Thulin. Jag är diplomerad hypnosterapeut och hypnoanalytiker, utbildad på Svenska hypnosskolan (SSEAH, Jörgen Sundvall), år 2015."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Mitt namn är Hugo Thulin. Jag har arbetat som hypnosterapeut sedan 2015 och är utbildad av Jörgen Sundvall på Svenska hypnosskolan."
 ---
 
 ![Hugo Thulin](/images/hugo.jpg "höger") 

@@ -1,6 +1,6 @@
 ---
 title: "Frågor och svar"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Vilka symptom kan du hjälpa mig med? Svar: Exempelvis: Stress, oro, dåligt självförtroende, depression, fobier, relationsproblem, ångest, ätstörningar, bristande sexlust, alkoholism, stamning, tvångstankar, tvångshandlingar, sömnproblem och utmattningssyndrom."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Svar på vanliga frågor: Fungerar hypnosterapi? Vilka symptom kan du hjälpa mig med? Hur många sessioner krävs? Kan jag lita på din tystnadsplikt?"
 ---
 
 ### Vad är skillnaden mellan att lyssna på inspelningarna online och att få behandling på plats?

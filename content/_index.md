@@ -1,6 +1,6 @@
 ---
 title: "Hugos Hypnosterapi"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Finns det något inom dig, bortom din kontroll, som hindrar dig från att leva fullt ut? Hitta roten till dina problem och befria ditt sinne från gamla inövade tankemönster som orsakat dina symptom. Hitta ditt hjärtas innersta sanning."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Finns det något inom dig som hindrar dig från att leva fullt ut? Bryt negativa tankemönster med en metod som verkar på ett känslomässigt och intuitivt plan."
 ---
 
 # Något inom dig som hindrar dig att leva fullt ut?

@@ -1,6 +1,6 @@
 ---
 title: "Hypnosterapi"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Här ger jag en generell bild av hur terapin kan gå till."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Så kan terapin gå till: Jag hjälper dig hitta grundorsaken till dina symptom med hypnoanalys, lätta det inre trycket och bli befriad från negativa tankemönster."
 ---
 
 Under terapins gång anpassar jag hela tiden terapin efter klientens behov. Nedan ger jag en generell bild av hur terapin kan gå till.

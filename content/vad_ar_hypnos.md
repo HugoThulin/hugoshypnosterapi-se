@@ -1,6 +1,6 @@
 ---
 title: "Vad är hypnos?"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Hypnos under en terapisession innebär att jag låter klienten blunda och gå in i en behaglig djup avslappning. Klienten blir mer inre fokuserad, kan lättare hitta orsakerna till sina problem, och befästa nya, mer välgörande tankemönster."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Hypnos är ett sinnestillstånd av fokus. Under en session låter jag klienten blunda och slappna av för att fokusera inåt. Här förklarar jag också skillnaden mot scenhypnos."
 ---
 
 ## Exempel på hypnostillstånd

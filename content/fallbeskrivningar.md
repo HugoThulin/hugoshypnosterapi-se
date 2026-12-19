@@ -1,6 +1,6 @@
 ---
 title: "Fallbeskrivningar"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Följande fallbeskrivningar bygger inte på specifika klienters berättelser, utan är fiktiva berättelser med syftet att ge en bild av hur det kan gå till då jag hjälper mina klienter."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Fiktiva fallbeskrivningar, som ger en bild av hur det kan gå till när jag hjälper klienter med t.ex. depression och panikångest."
 ---
 
 Följande fallbeskrivningar bygger inte på specifika klienters berättelser, utan är fiktiva berättelser med syftet att ge en bild av hur det kan gå till då jag hjälper mina klienter:

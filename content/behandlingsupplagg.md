@@ -1,6 +1,6 @@
 ---
 title: "Behandlingsupplägg"
-description: "Hypnosterapi - terapi under djup avslappning. Innan behandlingen påbörjas bokar jag in ett gratis introduktionssamtal. Det kan ta allt ifrån en enda session till 6-7 sessioner innan klienten upplever sig ha bearbetat allt som behövs och är redo att på egen hand omdefiniera sitt liv utifrån sina nya förutsättningar."
+description: "Hypnosterapi i Bråttensby, Herrljunga. Först bokar jag in ett gratis introduktionssamtal. Antal behandlingstillfällen kan bli allt från en enda session till 6-7 sessioner à ca 90 minuter."
 ---
 
 ## Introduktionssamtal

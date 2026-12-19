@@ -1,6 +1,6 @@
 ---
 title: "Kontakta mig"
-description: "Hypnosterapi i Bråttensby, Herrljunga. Terapi som går på djupet. Gunntorp 1, 524 91 Herrljunga. Telefon: 0735-74 14 67. E-post: kontakt@hugoshypnosterapi.se"
+description: "Hypnosterapi i Bråttensby, Herrljunga. Kontakta mig för tidsbokning. Gunntorp 1, 524 91 Herrljunga. Telefon: 0735-74 14 67. E-post: kontakt@hugoshypnosterapi.se"
 ---
 
 ![Foto](/images/karta.png "höger")
