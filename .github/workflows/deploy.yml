@@ -28,13 +28,13 @@ jobs:
       - name: Bygg sajten
         run: hugo --minify
 
-      - name: Ladda upp via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Ladda upp via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
           port: 22
-          local-dir: ./public/
-          server-dir: ./
+          sftp_only: true
+          local_path: ./public/*
+          remote_path: /
